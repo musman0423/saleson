@@ -4,6 +4,14 @@ GitHub template repo for spawning new Studio B operations repos. Click **Use thi
 
 Designed to support all functional ops areas (marketing, sales, customer success, engineering, finance) across all brands (Studio b., Bolt, AcuOps, Heritage Fabrics, Weathervane Hill, future).
 
+## Saleson website
+
+The repository also includes a responsive, static marketplace page with a light-yellow, multi-color gradient theme:
+
+- Open `index.html` in a browser, or serve the repository with `python3 -m http.server 8000` and visit `http://localhost:8000`.
+- Sellers can list an item with one product photo, USD price, quantity, description, name, and at least one contact method (email or phone). Listings appear in submission order, nine per page, with previous/next navigation.
+- Listings are stored in the browser's IndexedDB on that device. This static site has no shared server or database, so listings and seller contact details are not sent to or visible on other visitors' devices. Seller name and chosen contact details are shown on the local listing page only after the seller confirms consent.
+
 ## What you get
 
 - Directory shell with the canonical Studio B ops repo shape

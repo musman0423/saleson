@@ -1,53 +1,174 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Saleson Website</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f1f5f9;
-            text-align: center;
-            padding: 50px 15px;
-        }
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="List products for sale on Saleson and discover items from independent sellers."
+    >
+    <meta name="theme-color" content="#fff6d4">
+    <title>Saleson — A marketplace for what matters</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="#home" aria-label="Saleson home">saleson<span>.</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#listings">Explore listings</a>
+        <a class="nav-cta" href="#sell">List an item <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
 
-        .container {
-            background: white;
-            padding: 30px;
-            border-radius: 15px;
-            max-width: 600px;
-            margin: auto;
-        }
+    <main id="home">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> A marketplace made for everyone</p>
+          <h1 id="hero-title">Good things<br>find <em>new homes.</em></h1>
+          <p class="hero-description">
+            Share what you’re selling with a community that’s ready to find it.
+            Browse the listings or add your own in just a few steps.
+          </p>
+          <a class="button button-dark" href="#listings">Explore the listings <span aria-hidden="true">↓</span></a>
+          <div class="hero-note">
+            <span class="note-mark" aria-hidden="true">✳</span>
+            <span>One person’s extra is someone else’s find.</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-sun"></div>
+          <div class="hero-spark spark-one">✳</div>
+          <div class="hero-spark spark-two">✳</div>
+          <div class="art-caption">Pass it on<br>with Saleson.</div>
+          <div class="art-circle">
+            <div class="art-circle-inner">
+              <span class="art-symbol">S</span>
+              <span class="art-orbit orbit-one"></span>
+              <span class="art-orbit orbit-two"></span>
+            </div>
+          </div>
+          <div class="art-label">MADE TO BE<br>RE-DISCOVERED</div>
+          <div class="art-line"></div>
+        </div>
+      </section>
 
-        h1 {
-            color: #2563eb;
-        }
+      <section class="market-section" id="listings" aria-labelledby="listings-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">The community edit</p>
+            <h2 id="listings-title">Find your next <em>favorite.</em></h2>
+          </div>
+          <p class="section-aside">Browse listings saved on this device and contact sellers directly to arrange a purchase.</p>
+        </div>
+        <div class="listing-toolbar">
+          <span class="listing-count" id="listing-count">0 items</span>
+          <span class="listing-order">Listed by our community <span aria-hidden="true">✳</span></span>
+        </div>
+        <div class="product-list" id="product-list" aria-live="polite">
+          <div class="empty-state" id="empty-state">
+            <span class="empty-icon" aria-hidden="true">✳</span>
+            <h3>The first find is waiting.</h3>
+            <p>Be the first to share something for sale with the community.</p>
+            <a href="#sell">List your first item <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <nav class="pagination" id="pagination" aria-label="Product listing pages" hidden>
+          <button class="page-button" id="previous-page" type="button" aria-controls="product-list">← Previous</button>
+          <span class="page-status" id="page-status" aria-live="polite"></span>
+          <button class="page-button" id="next-page" type="button" aria-controls="product-list">Next →</button>
+        </nav>
+      </section>
 
-        p {
-            color: #475569;
-        }
+      <section class="sell-section" id="sell" aria-labelledby="sell-title">
+        <div class="sell-intro">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Your next step starts here</p>
+          <h2 id="sell-title">Ready to pass<br>it <em>along?</em></h2>
+          <p>Give your item a great introduction. Add the details below and it’ll appear in the community listings.</p>
+          <div class="sell-aside">
+            <span aria-hidden="true">✳</span>
+            <p>Every listing is a chance for something good to find its next home.</p>
+          </div>
+        </div>
 
-        button {
-            background: #E0B0FF;
-            color: Mauve;
-            border: none;
-            padding: 12px 25px;
-            border-radius: 8px;
-        }
-    </style>
-</head>
-<body>
+        <form class="listing-form" id="listing-form">
+          <div class="form-heading">
+            <span class="form-step">01 <span>/ YOUR LISTING</span></span>
+            <span class="required-note">* Required fields</span>
+          </div>
 
-<div class="container">
-    <h1>Welcome to My Website</h1>
-    <p>My website is successfully hosted on GitHub Pages!</p>
-    <button onclick="alert('Website is working!')">
-        Click Here
-    </button>
-</div>
+          <div class="field">
+            <label for="product-name">What are you selling? <span>*</span></label>
+            <input id="product-name" name="name" type="text" maxlength="100" placeholder="Give your item a name" required>
+          </div>
 
-</body>
+          <div class="form-row">
+            <div class="field">
+              <label for="product-price">Price (USD) <span>*</span></label>
+              <div class="input-prefix">
+                <span aria-hidden="true">$</span>
+                <input id="product-price" name="price" type="number" min="0.01" max="9999999.99" step="0.01" placeholder="0.00" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="product-quantity">Quantity for sale <span>*</span></label>
+              <input id="product-quantity" name="quantity" type="number" min="1" max="999999" step="1" placeholder="1" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="product-description">A little about it <span>*</span></label>
+            <textarea id="product-description" name="description" rows="4" maxlength="1500" placeholder="Tell people what makes this item worth finding…" required></textarea>
+            <span class="field-hint">Up to 1,500 characters.</span>
+          </div>
+
+          <div class="field">
+            <label for="product-image">Show it off <span>*</span></label>
+            <label class="image-picker" for="product-image">
+              <span class="upload-icon" aria-hidden="true">↑</span>
+              <span class="upload-copy"><strong id="image-label">Choose one product photo</strong><small>JPG, PNG, GIF or WebP · up to 5 MB</small></span>
+              <span class="upload-browse">Browse</span>
+            </label>
+            <input class="visually-hidden" id="product-image" name="image" type="file" accept="image/jpeg,image/png,image/gif,image/webp" required>
+            <img class="image-preview" id="image-preview" alt="Preview of the selected product photo" hidden>
+          </div>
+
+          <div class="form-divider"><span>SELLER DETAILS</span></div>
+
+          <div class="field">
+            <label for="seller-name">Your name <span>*</span></label>
+            <input id="seller-name" name="sellerName" type="text" maxlength="80" autocomplete="name" placeholder="Name shown with your listing" required>
+          </div>
+
+          <div class="field">
+            <label for="seller-email">Email address</label>
+            <input id="seller-email" name="sellerEmail" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com">
+          </div>
+
+          <div class="field">
+            <label for="seller-phone">Phone number</label>
+            <input id="seller-phone" name="sellerPhone" type="tel" maxlength="30" autocomplete="tel" placeholder="+1 555 123 4567">
+            <span class="field-hint">Add an email address, a phone number, or both. Your chosen contact details will be shown with your listing.</span>
+          </div>
+
+          <label class="consent">
+            <input name="consent" type="checkbox" required>
+            <span>I agree to show my name and contact details publicly with this listing. <span>*</span></span>
+          </label>
+
+          <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+          <button class="button button-dark submit-button" type="submit">
+            <span class="submit-label">Publish my listing</span><span aria-hidden="true">↗</span>
+          </button>
+          <p class="storage-note">Listings are saved in this browser on this device. They aren’t shared across visitors.</p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="wordmark" href="#home">saleson<span>.</span></a>
+      <p>Good things deserve another go.</p>
+      <a class="back-top" href="#home">Back to top ↑</a>
+    </footer>
+  </body>
 </html>
-
