@@ -1,0 +1,35 @@
+name: Sync mirrors
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "ops.yaml"
+      - "infra/**"
+      - "playbooks/**"
+      - "kpis/**"
+      - "compliance/**"
+      - "materials-inventory/**"
+      - "role-definitions/**"
+      - "templates/**"
+      - "docs/canvas/**"
+  workflow_dispatch: {}
+
+concurrency:
+  group: sync-mirrors-${{ github.ref }}
+  cancel-in-progress: false
+
+# The ops-pipeline@v1 callee declares no permissions, so it runs with this grant, which it
+# uses to check out this repo. It copies its own scripts in through ops-pipeline's
+# self-checkout action, which needs no token. Everything else uses the secrets below.
+# ops-pipeline is private (SB-1308): only private or internal studio-b-ai repos can call it.
+# This template repo is public, so this workflow is disabled here. Make repos from this
+# template private.
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    uses: studio-b-ai/ops-pipeline/.github/workflows/sync.yml@v1
+    secrets:
+      HUBSPOT_ACCESS_TOKEN: ${{ secrets.HUBSPOT_ACCESS_TOKEN }}

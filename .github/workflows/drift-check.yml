@@ -1,0 +1,24 @@
+name: Weekly drift-check
+
+on:
+  schedule:
+    # Mondays 09:00 ET (13:00 UTC during EDT, 14:00 UTC during EST).
+    # GH Actions cron is UTC-only — adjust if needed for non-EDT seasons.
+    - cron: "0 13 * * 1"
+  workflow_dispatch: {}
+
+# The ops-pipeline@v1 callee declares no permissions, so it runs with this grant, which it
+# uses to check out this repo. It copies its own scripts in through ops-pipeline's
+# self-checkout action, which needs no token. Everything else uses the secrets below.
+# ops-pipeline is private (SB-1308): only private or internal studio-b-ai repos can call it.
+# This template repo is public, so this workflow is disabled here. Make repos from this
+# template private.
+permissions:
+  contents: read
+
+jobs:
+  drift:
+    uses: studio-b-ai/ops-pipeline/.github/workflows/drift-check.yml@v1
+    secrets:
+      SLACK_BOT_TOKEN: ${{ secrets.STUDIOB_SLACK_BOT_TOKEN }}
+      HUBSPOT_ACCESS_TOKEN: ${{ secrets.HUBSPOT_ACCESS_TOKEN }}

@@ -1,0 +1,81 @@
+# <REPO> — HubSpot canonical state
+#
+# Rename to `infra/hubspot.yaml`. This file is the source of truth for
+# HubSpot configuration. studio-b-ai/ops-pipeline reconciles this against
+# the live portal on every push. Hand-edits in HubSpot UI get reverted
+# on next push (or flagged on weekly drift-check if auto_fix=false).
+
+portal_id: 49070660
+
+# ─────────────────────────────────────────────────────────────────────
+# Pipelines (deals, tickets, custom objects)
+# Probe live state via:
+#   curl -H "Authorization: Bearer $HUBSPOT_ACCESS_TOKEN" \
+#     https://api.hubapi.com/crm/v3/pipelines/deals/<PIPELINE_ID>
+# ─────────────────────────────────────────────────────────────────────
+
+pipelines:
+  deals:
+    - id: <PIPELINE_ID>
+      label: <PIPELINE_LABEL>
+      stages:
+        - id: <STAGE_ID>
+          label: <STAGE_LABEL>
+          display_order: 0
+          probability: 0.05         # 0.0–1.0 (Won = 1.0, Lost = 0.0)
+          is_closed: false
+
+# ─────────────────────────────────────────────────────────────────────
+# Custom properties
+# Probe via:
+#   curl -H "Authorization: Bearer $TOKEN" \
+#     https://api.hubapi.com/crm/v3/properties/contacts/<PROP_NAME>
+# ─────────────────────────────────────────────────────────────────────
+
+properties:
+  contacts:
+    - name: <prop_name>
+      label: <Display Label>
+      type: enumeration | string | date | number | bool
+      field_type: select | text | textarea | date | number | booleancheckbox | …
+      group_name: contactinformation
+      options:                      # only for enumeration
+        - Option 1
+        - Option 2
+
+  deals:
+    - name: <prop_name>
+      label: <Display Label>
+      type: number
+      field_type: number
+      group_name: dealinformation
+      description: One-line description of what this property represents
+
+# ─────────────────────────────────────────────────────────────────────
+# Workflows (read-only — internal action sequences NOT codified)
+# Drift-check verifies name + enabled state + description match.
+# ─────────────────────────────────────────────────────────────────────
+
+workflows:
+  - id: <WORKFLOW_ID>
+    name: <Workflow Display Name>
+    object_type: contact | deal | ticket
+    enabled: true
+    description: |
+      What this workflow does, when it fires, what it sets/creates.
+    actions:                        # documentation only — drift-check doesn't verify
+      - Step 1
+      - Step 2
+
+# ─────────────────────────────────────────────────────────────────────
+# Forms (reference only)
+# ─────────────────────────────────────────────────────────────────────
+
+forms:
+  - id: <FORM_GUID>
+    name: <Form Name>
+    portal_id: 49070660
+    embedded_on:
+      - <URL>
+    triggers:
+      - workflow: <WORKFLOW_ID>

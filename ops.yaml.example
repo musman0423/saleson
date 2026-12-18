@@ -1,0 +1,48 @@
+# Studio B ops repo — sync configuration
+#
+# Rename this file to `ops.yaml` and fill in the per-repo values.
+# Consumed by .github/workflows/sync.yml on every push to main via
+# the studio-b-ai/ops-pipeline@v1 reusable workflow.
+
+version: 1
+
+repo:
+  owner: studio-b-ai
+  name: <REPO_NAME>                # e.g. sales-ops, bolt-marketing-ops, eng-ops
+  function: <FUNCTION>              # marketing | sales | engineering | cs | finance | ops
+  brand: <BRAND>                    # studio-b | bolt | acuops | heritage | weathervane-hill | …
+  description: <ONE_LINE_DESCRIPTION>
+
+# Slack canvas mirroring — set canvas_id to F-prefixed ID from the canvas URL.
+# Source files concatenated into the canvas body in declaration order.
+slack:
+  workspace: studiob-ai
+  team_id: T0AMK5YLD5E
+  channel_id: <CHANNEL_ID>          # C-prefixed ID, found via slack_search_channels
+  channel_name: <CHANNEL_NAME>      # e.g. capital-funnel, sales-pipeline, eng-ops
+  canvas_id: <CANVAS_ID>            # F-prefixed; create canvas first via Slack UI
+  canvas_title: <CANVAS_TITLE>
+  canvas_source:
+    - path: docs/canvas/at-a-glance.md
+      mode: full
+
+# HubSpot reconciliation
+hubspot:
+  portal_id: 49070660
+  brand: <BRAND>
+  state_file: infra/hubspot.yaml
+  auto_fix: false                   # MVP: report only. Flip true after confidence period.
+  drift_report_channel: <CHANNEL_ID>
+
+drift_check:
+  cadence: weekly
+  day: monday
+  hour_utc: 13                      # 09:00 ET (EDT)
+  channels:
+    - <CHANNEL_ID>
+
+notifications:
+  on_sync_success: false            # Don't notify on every push (too noisy)
+  on_sync_failure: true
+  on_drift_detected: true
+  channel: <CHANNEL_ID>
